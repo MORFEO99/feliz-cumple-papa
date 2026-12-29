@@ -862,6 +862,229 @@
       transition: all 0.3s ease;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ==========================================================================
+       ADAPTACIÓN COMPLETA PARA CELULARES (Android & iPhone · Safe Areas)
+       ========================================================================== */
+    .top-controls {
+      top: calc(10px + env(safe-area-inset-top));
+      right: calc(10px + env(safe-area-inset-right));
+    }
+    .story-nav {
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: calc(100vw - 24px);
+    }
+
+    @media (max-width: 720px) {
+      .scene {
+        justify-content: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: calc(64px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+        gap: 4px;
+      }
+      /* Centrar verticalmente las escenas cortas en celular */
+      .scene[data-scene="0"],
+      .scene[data-scene="1"],
+      .scene[data-scene="2"],
+      .scene[data-scene="9"],
+      .scene[data-scene="10"] {
+        justify-content: center;
+      }
+
+      .eyebrow {
+        font-size: 0.66rem;
+        letter-spacing: 0.22em;
+        margin-bottom: 6px;
+      }
+      .display-title {
+        font-size: clamp(1.65rem, 7.6vw, 2.55rem) !important;
+        line-height: 1.1;
+      }
+      .subtitle {
+        font-size: clamp(1.06rem, 4.4vw, 1.24rem);
+        line-height: 1.45;
+        margin-top: 8px;
+      }
+
+      /* Botones grandes y cómodos para el pulgar */
+      .btn-next {
+        width: min(100%, 340px);
+        min-height: 50px;
+        padding: 13px 20px;
+        font-size: 0.88rem;
+        letter-spacing: 0.05em;
+        margin-top: 16px;
+        flex-shrink: 0;
+      }
+      .btn-ghost {
+        padding: 9px 13px;
+        font-size: 0.72rem;
+        min-height: 38px;
+      }
+
+      /* Cuenta regresiva compacta en una sola fila */
+      .countdown-row {
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .cd-box {
+        width: calc((100vw - 60px) / 4);
+        max-width: 78px;
+        padding: 12px 4px;
+        border-radius: 14px;
+      }
+      .cd-num { font-size: clamp(1.55rem, 6.8vw, 2.1rem); }
+      .cd-label { font-size: 0.6rem; letter-spacing: 0.12em; margin-top: 5px; }
+      .ambient-highway-line { bottom: 68px; }
+
+      /* Regalo centrado */
+      .gift-wrapper { width: 170px; height: 170px; margin: 18px auto 10px; }
+      .gift-svg { width: 136px; height: 136px; }
+
+      /* Portada con 4 Polaroids sin tapar el título */
+      .fp { width: 82px; padding: 4px 4px 12px; }
+      .fp-1 { top: 68px; left: 10px; }
+      .fp-3 { top: 68px; right: 10px; }
+      .fp-2 { bottom: 86px; left: 10px; }
+      .fp-4 { bottom: 86px; right: 10px; }
+      .scene3-center { padding: 20px 16px; border-radius: 20px; width: 100%; }
+
+      /* Carta: lectura cómoda sin recorte */
+      .letter-glass {
+        max-height: none;
+        overflow-y: visible;
+        padding: 20px 18px;
+        margin-top: 12px;
+      }
+      .letter-p {
+        font-size: 1.24rem;
+        line-height: 1.58;
+        margin-bottom: 11px;
+      }
+      .letter-p.salutation { font-size: 1.4rem; }
+      .letter-p.sign { font-size: 1.26rem; }
+
+      /* Escena foto familiar con 3 hijos: sin scroll interno */
+      .family-showcase {
+        grid-template-columns: 1fr;
+        max-height: none;
+        overflow: visible;
+        gap: 16px;
+        margin-top: 10px;
+        padding: 0;
+      }
+      .family-big-frame {
+        width: min(290px, 82vw);
+        padding: 7px;
+      }
+      .family-big-inner img {
+        max-height: 46vh;
+      }
+      .family-msg-panel {
+        width: 100%;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .fam-line { font-size: 1.2rem; line-height: 1.52; }
+      .fam-line.fam-title { font-size: 1.38rem; }
+      .fam-line.fam-sign { font-size: 1.12rem; }
+
+      /* Galería Polaroid: 1 columna amplia y nítida en móvil */
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-height: none;
+        overflow: visible;
+        gap: 16px;
+        padding: 6px 2px 4px;
+        margin-top: 12px;
+      }
+      .p-card {
+        transform: rotate(0deg) !important;
+        padding: 8px 8px 14px;
+      }
+      .p-card figcaption { font-size: 1.06rem; }
+
+      /* Mapa GPS legible en vertical */
+      .route-card { padding: 14px 12px; margin-top: 12px; }
+      .route-svg-wrap { aspect-ratio: 16 / 9.2; min-height: 170px; }
+      .route-pin text { font-size: 18px; }
+      .route-msg-box { font-size: 1.14rem; padding: 10px 12px; min-height: 58px; }
+
+      /* Escena carretera animada */
+      .highway-stage { height: 260px; }
+      .player-phrase {
+        top: 10px;
+        left: 12px;
+        right: 84px;
+        font-size: 0.92rem;
+        line-height: 1.3;
+      }
+      .speedometer { width: 66px; height: 66px; top: 8px; right: 8px; }
+      .speed-readout { margin-top: 18px; }
+      .speed-val { font-size: 0.78rem; }
+      .speed-unit { font-size: 0.48rem; }
+      .tanker-rig { width: 98%; bottom: 8%; }
+      .player-bar {
+        padding: 10px;
+        gap: 8px;
+        justify-content: center;
+      }
+      .progress-track { flex: 1 1 100%; }
+      .player-bar > div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+      }
+      .player-bar .btn-ghost { flex: 1 1 auto; justify-content: center; }
+
+      /* Video mensaje vertical: aprovechar toda la pantalla del celular */
+      .media-frame { padding: 10px; margin-top: 12px; max-width: 100%; }
+      .media-screen {
+        aspect-ratio: 9 / 14;
+        max-height: 60vh;
+        padding: 6px;
+      }
+      .media-screen video { max-height: 58vh; border-radius: 10px; }
+
+      /* Mensajes grandes en móvil */
+      .wish-card {
+        min-height: 240px;
+        padding: 24px 16px;
+        gap: 16px;
+      }
+      .wish-text {
+        font-size: clamp(1.38rem, 6.2vw, 1.85rem);
+        line-height: 1.32;
+      }
+
+      /* Gran final */
+      .final-trophy { width: 68px; height: 68px; margin-bottom: 14px; }
+      .final-actions { flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+      .final-actions .btn-next, .final-actions .btn-ghost { width: min(100%, 320px); justify-content: center; }
+
+      /* Barra inferior compacta para 11 puntos */
+      .story-nav { gap: 5px; padding: 7px 10px; }
+      .story-dot { width: 5.5px; height: 5.5px; }
+      .story-dot.active { width: 16px; }
+      #storyDots { gap: 5px !important; }
+      .story-back { width: 22px; height: 22px; font-size: 0.9rem; margin-right: 2px; }
+
+      /* Controles superiores compactos */
+      .top-controls { gap: 6px; }
+      .hud-btn { padding: 7px 10px; font-size: 0.66rem; }
+      .hud-icon-only { width: 32px; height: 32px; }
+    }
+
+    @media (max-width: 390px) {
+      .cd-num { font-size: 1.4rem; }
+      .cd-label { font-size: 0.56rem; }
+      .wish-text { font-size: 1.28rem; }
+      .hud-btn span#soundLabel { display: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1630,6 +1853,7 @@
           storyDots[current].classList.remove('active');
           current = target;
           scenes[current].classList.add('active');
+          scenes[current].scrollTop = 0;
           storyDots[current].classList.add('active');
           storyBack.disabled = current === 0;
           onEnterScene(current);
@@ -1677,7 +1901,8 @@
         settingsModal.classList.remove('open');
       });
 
-      /* EFECTO 3D SUTIL AL MOVER EL MOUSE */
+      /* EFECTO 3D SUTIL SOLO EN PANTALLAS CON MOUSE (Fluidez total en celular) */
+      if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
       document.querySelectorAll('.tilt-3d').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const r = card.getBoundingClientRect();
@@ -1690,6 +1915,7 @@
           card.style.transform = '';
         });
       });
+      }
 
       /* ESCENA 0: CUENTA REGRESIVA */
       const cdSecs = document.getElementById('cdSecs');
@@ -1950,6 +2176,16 @@
       };
       document.getElementById('wishPrev').addEventListener('click', () => setWish(wIdx - 1));
       document.getElementById('wishNext').addEventListener('click', () => setWish(wIdx + 1));
+
+      /* Gesto deslizar (swipe) en tarjetas de mensajes para celular */
+      const wishCardEl = document.querySelector('.wish-card');
+      let touchStartX = 0;
+      wishCardEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      wishCardEl.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) setWish(dx < 0 ? wIdx + 1 : wIdx - 1);
+      }, { passive: true });
+
 
       /* ESCENA 9: GRAN FINAL + COMPARTIR */
       const twEl = document.getElementById('typewriterText');
