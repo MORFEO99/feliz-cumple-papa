@@ -1272,6 +1272,64 @@
       }
     }
 
+
+    /* ==========================================================================
+       LECTOR DE MENSAJES EN VOZ ALTA (Text-to-Speech en Español)
+       ========================================================================== */
+    .btn-listen {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(240, 201, 84, 0.14);
+      border: 1.5px solid rgba(240, 201, 84, 0.58);
+      color: var(--gold-1);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .btn-listen:hover {
+      background: rgba(240, 201, 84, 0.26);
+      transform: translateY(-1px);
+    }
+    .btn-listen.speaking {
+      background: linear-gradient(135deg, rgba(240, 201, 84, 0.36), rgba(255, 240, 184, 0.24));
+      border-color: #fff2be;
+      color: #fff;
+      box-shadow: 0 0 22px rgba(240, 201, 84, 0.55);
+      animation: speakPulse 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes speakPulse {
+      from { box-shadow: 0 0 12px rgba(240, 201, 84, 0.38); transform: scale(1); }
+      to { box-shadow: 0 0 26px rgba(255, 240, 184, 0.78); transform: scale(1.03); }
+    }
+    .scene-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+    .scene-action-row .btn-listen { margin-top: 0; }
+    .scene-action-row .btn-ghost { min-height: 40px; }
+
+    @media (max-width: 720px) {
+      .btn-listen {
+        min-height: 44px;
+        padding: 10px 18px;
+        font-size: 0.84rem;
+      }
+      .hud-btn span#voiceLabel { display: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1285,6 +1343,10 @@
 
   <!-- Controles discretos superiores derechos -->
   <div class="top-controls">
+    <button class="hud-btn on" id="voiceToggle" type="button" title="Activar o desactivar lector de voz" aria-label="Activar o desactivar lector de voz">
+      <span id="voiceIcon" aria-hidden="true">🗣️</span>
+      <span id="voiceLabel">Voz On</span>
+    </button>
     <button class="hud-btn hud-icon-only" id="btnFullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
     <button class="hud-btn" id="soundToggle" type="button" aria-label="Activar o desactivar sonido">
       <span class="eq-bars" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
@@ -1332,6 +1394,7 @@
       </div>
 
       <p class="scene-1-status" id="cdStatus">Preparando tu sorpresa…</p>
+      <button class="btn-listen" type="button" data-read="intro">🔊 Escuchar saludo</button>
       <button class="btn-next" id="btnStart" disabled>👆 ¡Toca aquí para empezar!</button>
 
       <div class="ambient-highway-line" aria-hidden="true">
@@ -1389,6 +1452,7 @@
         <div class="age-badge" id="ageBadgeCover"></div>
         <h2 class="display-title gold-text">¡Feliz Cumpleaños,<br /><span class="js-dad-name">Papá</span>!</h2>
         <p class="subtitle">El hombre que recorre kilómetros, pero siempre lleva a su familia en el corazón.</p>
+        <button class="btn-listen" type="button" data-read="cover">🔊 Escuchar mensaje</button>
         <button class="btn-next pulse-ready" data-go="3">👆 Toca aquí para leer tu carta</button>
       </div>
     </section>
@@ -1409,6 +1473,7 @@
         <p class="letter-p letter-family-sign" id="letterSignature">— Con todo nuestro amor, tus tres hijos</p>
       </article>
 
+      <button class="btn-listen" type="button" data-read="letter">🔊 Escuchar carta completa</button>
       <button class="btn-next pulse-ready" data-go="4">👆 Toca aquí para la siguiente</button>
     </section>
 
@@ -1434,6 +1499,7 @@
         </div>
       </div>
 
+      <button class="btn-listen" type="button" data-read="family">🔊 Escuchar mensaje de tus 3 hijos</button>
       <button class="btn-next pulse-ready" data-go="5">👆 Toca aquí para la siguiente</button>
     </section>
 
@@ -1519,7 +1585,8 @@
         </div>
 
         <div class="route-msg-box" id="routeMsg">Arrancando el motor hacia casa…</div>
-        <div style="margin-top:12px;">
+        <div class="scene-action-row">
+          <button class="btn-listen" type="button" data-read="route">🔊 Escuchar frase</button>
           <button class="btn-ghost" id="btnReplayRoute" type="button">↺ Repetir ruta</button>
         </div>
       </div>
@@ -1631,6 +1698,7 @@
         <div class="player-bar">
           <div class="progress-track"><div class="progress-fill"></div></div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button class="btn-listen" style="padding:8px 14px; font-size:0.74rem; min-height:36px;" type="button" data-read="road">🔊 Leer frase</button>
             <button class="btn-ghost" id="btnHorn" type="button">📣 Bocina</button>
             <button class="btn-ghost" id="btnTurbo" type="button">⚡ Rápido</button>
             <button class="btn-ghost active" id="btnSunset" type="button">Atardecer</button>
@@ -1665,6 +1733,7 @@
       <div class="wish-card tilt-3d">
         <span class="wish-counter" id="wishCounter">01 / 05</span>
         <p class="wish-text" id="wishText">“No todos los héroes llevan capa; algunos conducen enormes cisternas por las carreteras.”</p>
+        <button class="btn-listen" type="button" data-read="wish">🔊 Escuchar este mensaje</button>
         <div style="font-size:0.88rem; color:var(--gold-1); opacity:0.95; letter-spacing:0.06em;">👆 Toca las flechas para ver cada mensaje</div>
         <div class="wish-controls">
           <button class="wish-arrow" id="wishPrev" aria-label="Anterior">‹</button>
@@ -1702,6 +1771,7 @@
         </p>
 
         <div class="final-actions">
+          <button class="btn-listen" style="margin-top:0; min-height:46px;" type="button" data-read="final">🔊 Escuchar mensaje final</button>
           <button class="btn-next" id="btnReplayConfetti" style="margin-top:0;">👆 Toca aquí: más fuegos y confeti</button>
           <button class="btn-ghost" id="btnShare" type="button">📤 Compartir</button>
           <button class="btn-ghost" id="btnRestart" type="button">↺ Repetir</button>
@@ -1949,6 +2019,179 @@
         return { ensure, startMusic, loadCustomMP3, setDuck, sfxTick, sfxChime, sfxTruckPass, sfxAirHorn, sfxSparkleBurst, sfxFireworkPop };
       })();
 
+
+      /* ==================================================================
+         LECTOR DE VOZ EN ESPAÑOL (Web Speech API — Automático + Botones)
+         Baja automáticamente la música de fondo mientras habla
+         ================================================================== */
+      const VoiceReader = (() => {
+        const supported = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+        const toggleBtn = document.getElementById('voiceToggle');
+        const voiceIcon = document.getElementById('voiceIcon');
+        const voiceLabel = document.getElementById('voiceLabel');
+
+        let autoEnabled = supported;
+        let selectedVoice = null;
+        let speechGen = 0;
+        let activeBtn = null;
+        let isSpeaking = false;
+
+        const pickSpanishVoice = () => {
+          if (!supported) return null;
+          const voices = window.speechSynthesis.getVoices() || [];
+          if (!voices.length) return null;
+          const esVoices = voices.filter((v) => /^es([-_]|$)/i.test(v.lang));
+          if (!esVoices.length) return null;
+          const preferred = esVoices.find((v) => /natural|neural|google|microsoft|paulina|monica|mónica|jorge|diego|carlos|sabina|helena|dalia|elena/i.test(v.name));
+          return preferred || esVoices[0];
+        };
+
+        if (supported) {
+          selectedVoice = pickSpanishVoice();
+          window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+            selectedVoice = pickSpanishVoice();
+          });
+        } else if (toggleBtn) {
+          toggleBtn.style.display = 'none';
+          document.querySelectorAll('.btn-listen').forEach((b) => { b.style.display = 'none'; });
+        }
+
+        const cleanText = (txt) => (txt || '')
+          .replace(/[“”"«»]/g, '')
+          .replace(/[✦★❤️📣⚡🎆👆🔊⏹↺⛶]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        const splitChunks = (text) => {
+          const clean = cleanText(text);
+          if (!clean) return [];
+          const parts = clean.match(/[^.!?:]+[.!?:]*/g) || [clean];
+          const chunks = [];
+          let buf = '';
+          for (const part of parts) {
+            const p = part.trim();
+            if (!p) continue;
+            if ((buf + ' ' + p).trim().length <= 180) {
+              buf = (buf + ' ' + p).trim();
+            } else {
+              if (buf) chunks.push(buf);
+              buf = p;
+            }
+          }
+          if (buf) chunks.push(buf);
+          return chunks;
+        };
+
+        const resetBtn = (btn) => {
+          if (!btn) return;
+          btn.classList.remove('speaking');
+          if (btn.dataset.origLabel) btn.textContent = btn.dataset.origLabel;
+        };
+
+        const updateToggleUI = () => {
+          if (!toggleBtn) return;
+          toggleBtn.classList.toggle('on', autoEnabled);
+          voiceIcon.textContent = autoEnabled ? '🗣️' : '🔇';
+          voiceLabel.textContent = autoEnabled ? 'Voz On' : 'Voz Off';
+        };
+
+        const stop = () => {
+          speechGen += 1;
+          isSpeaking = false;
+          if (supported) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+          resetBtn(activeBtn);
+          activeBtn = null;
+          SoundEngine.setDuck(false);
+        };
+
+        const speak = (text, btn = null) => {
+          if (!supported) {
+            showToast('Tu navegador no admite lectura en voz alta.');
+            return;
+          }
+          if (btn && activeBtn === btn && isSpeaking) {
+            stop();
+            return;
+          }
+          stop();
+          const chunks = splitChunks(text);
+          if (!chunks.length) return;
+
+          const myGen = speechGen;
+          if (!selectedVoice) selectedVoice = pickSpanishVoice();
+          activeBtn = btn || null;
+          if (activeBtn) {
+            if (!activeBtn.dataset.origLabel) activeBtn.dataset.origLabel = activeBtn.textContent;
+            activeBtn.classList.add('speaking');
+            activeBtn.textContent = '⏹ Detener lectura';
+          }
+          isSpeaking = true;
+          SoundEngine.setDuck(true);
+
+          let idx = 0;
+          const next = () => {
+            if (myGen !== speechGen) return;
+            if (idx >= chunks.length) {
+              isSpeaking = false;
+              resetBtn(activeBtn);
+              activeBtn = null;
+              SoundEngine.setDuck(false);
+              return;
+            }
+            const u = new SpeechSynthesisUtterance(chunks[idx]);
+            u.lang = (selectedVoice && selectedVoice.lang) || 'es-ES';
+            if (selectedVoice) u.voice = selectedVoice;
+            u.rate = 0.94;
+            u.pitch = 1.0;
+            u.volume = 1.0;
+            u.onend = () => { idx += 1; next(); };
+            u.onerror = () => { idx += 1; next(); };
+            try {
+              window.speechSynthesis.speak(u);
+            } catch (_) {
+              isSpeaking = false;
+              resetBtn(activeBtn);
+              activeBtn = null;
+              SoundEngine.setDuck(false);
+            }
+          };
+          next();
+        };
+
+        const unlock = () => {
+          if (!supported) return;
+          try {
+            const silent = new SpeechSynthesisUtterance(' ');
+            silent.volume = 0;
+            silent.lang = 'es-ES';
+            window.speechSynthesis.speak(silent);
+          } catch (_) {}
+        };
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            autoEnabled = !autoEnabled;
+            updateToggleUI();
+            if (!autoEnabled) {
+              stop();
+              showToast('🔇 Lector automático desactivado');
+            } else {
+              unlock();
+              showToast('🗣️ Lector automático activado');
+            }
+          });
+        }
+
+        // Cancelar voz al salir o cerrar pestaña
+        window.addEventListener('beforeunload', stop);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+        updateToggleUI();
+        return { speak, stop, unlock, isAuto: () => autoEnabled, supported };
+      })();
+
       /* ==================================================================
          NAVEGACIÓN DE LAS 10 ESCENAS
          ================================================================== */
@@ -1970,6 +2213,7 @@
       const goToScene = (target) => {
         if (target < 0 || target >= scenes.length || target === current || transitioning) return;
         transitioning = true;
+        VoiceReader.stop();
         SoundEngine.startMusic();
         SoundEngine.sfxTruckPass();
         truckWipe.classList.remove('active');
@@ -2036,7 +2280,7 @@
           btnStart.classList.add('pulse-ready');
         }
       }, 950);
-      btnStart.addEventListener('click', () => { SoundEngine.ensure(); SoundEngine.startMusic(); goToScene(1); });
+      btnStart.addEventListener('click', () => { SoundEngine.ensure(); SoundEngine.startMusic(); VoiceReader.unlock(); goToScene(1); });
 
       /* ESCENA 1: CAJA DE REGALO */
       const giftBox = document.getElementById('giftBox');
@@ -2153,8 +2397,8 @@
         if (current !== 7 || highwayStage.classList.contains('paused')) return;
         roadPhraseIdx = (roadPhraseIdx + 1) % roadPhrases.length;
         playerPhrase.style.opacity = '0';
-        setTimeout(() => { playerPhrase.textContent = roadPhrases[roadPhraseIdx]; playerPhrase.style.opacity = '1'; }, 300);
-      }, 4500);
+        setTimeout(() => { playerPhrase.textContent = roadPhrases[roadPhraseIdx]; playerPhrase.style.opacity = '1'; if (current === 7 && !highwayStage.classList.contains('paused') && VoiceReader.isAuto()) autoSpeakKey('road'); }, 300);
+      }, 7500);
 
       document.getElementById('btnHorn').addEventListener('click', () => {
         SoundEngine.startMusic(); SoundEngine.sfxAirHorn();
@@ -2195,7 +2439,7 @@
 
       /* ESCENA 8: REPRODUCTOR DE VIDEO MENSAJE FAMILIAR (FIJO) */
       const familyVideo = document.getElementById('familyVideo');
-      familyVideo.addEventListener('play', () => SoundEngine.setDuck(true));
+      familyVideo.addEventListener('play', () => { VoiceReader.stop(); SoundEngine.setDuck(true); });
       familyVideo.addEventListener('pause', () => SoundEngine.setDuck(false));
       familyVideo.addEventListener('ended', () => SoundEngine.setDuck(false));
 
@@ -2235,6 +2479,9 @@
           renderAnimatedWish(wishes[wIdx]);
           wishCounter.textContent = `${String(wIdx + 1).padStart(2, '0')} / 0${wishes.length}`;
           wDots.forEach((d, i) => d.classList.toggle('active', i === wIdx));
+          if (!silent && current === 9 && VoiceReader.isAuto()) {
+            setTimeout(() => autoSpeakKey('wish'), 180);
+          }
         }, 210);
       };
       document.getElementById('wishPrev').addEventListener('click', () => setWish(wIdx - 1));
@@ -2298,13 +2545,30 @@
 
       const onEnterScene = (idx) => {
         if (idx !== 8) { familyVideo.pause(); SoundEngine.setDuck(false); }
-        if (idx === 3) revealLetter();
-        if (idx === 4) revealFamilyScene();
-        if (idx === 5) animatePolaroids();
-        if (idx === 6) runRouteAnimation();
-        if (idx === 7) setTimeout(() => SoundEngine.sfxAirHorn(), 650);
-        if (idx === 9) renderAnimatedWish(wishes[wIdx]);
+        if (idx === 1) {
+          setTimeout(() => { if (current === 1 && VoiceReader.isAuto()) VoiceReader.speak('Tengo algo especial para ti. Toca el regalo para abrirlo.'); }, 520);
+        }
+        if (idx === 2) setTimeout(() => { if (current === 2) autoSpeakKey('cover'); }, 520);
+        if (idx === 3) { revealLetter(); setTimeout(() => { if (current === 3) autoSpeakKey('letter'); }, 520); }
+        if (idx === 4) { revealFamilyScene(); setTimeout(() => { if (current === 4) autoSpeakKey('family'); }, 580); }
+        if (idx === 5) {
+          animatePolaroids();
+          setTimeout(() => { if (current === 5 && VoiceReader.isAuto()) VoiceReader.speak('Tráileres de grandes caminos. Toca cualquier fotografía para verla en grande.'); }, 520);
+        }
+        if (idx === 6) {
+          runRouteAnimation();
+          setTimeout(() => { if (current === 6 && VoiceReader.isAuto()) VoiceReader.speak('Kilómetros hacia casa. Esfuerzo, valentía, orgullo y hogar.'); }, 650);
+        }
+        if (idx === 7) {
+          setTimeout(() => { if (current === 7) SoundEngine.sfxAirHorn(); }, 650);
+          setTimeout(() => { if (current === 7) autoSpeakKey('road'); }, 1900);
+        }
+        if (idx === 9) {
+          renderAnimatedWish(wishes[wIdx]);
+          setTimeout(() => { if (current === 9) autoSpeakKey('wish'); }, 480);
+        }
         if (idx === 10) {
+          setTimeout(() => { if (current === 10) autoSpeakKey('final'); }, 680);
           startTypewriter(); SoundEngine.sfxSparkleBurst(); burstConfetti(200);
           launchFirework(window.innerWidth * 0.25, window.innerHeight * 0.34);
           setTimeout(() => launchFirework(window.innerWidth * 0.75, window.innerHeight * 0.28), 380);
@@ -2317,6 +2581,46 @@
             }, 2200);
           }
         }
+      };
+
+      
+      /* Conectar botones "🔊 Escuchar" para TODOS los mensajes y frases */
+      const getSceneText = (key) => {
+        const name = (CONFIG.nombrePapa || 'Papá').trim();
+        switch (key) {
+          case 'intro':
+            return `Tu día especial está aquí. Algo hecho con mucho orgullo, música y amor para un hombre de grandes caminos.`;
+          case 'cover':
+            return `¡Feliz cumpleaños, ${name}! El hombre que recorre kilómetros, pero siempre lleva a su familia en el corazón.`;
+          case 'letter':
+            return Array.from(document.querySelectorAll('#letterBox .letter-p')).map((p) => p.textContent).join(' ');
+          case 'family':
+            return Array.from(document.querySelectorAll('#familyMsgPanel .fam-line')).map((p) => p.textContent).join(' ');
+          case 'route':
+            return document.getElementById('routeMsg').textContent;
+          case 'road':
+            return document.getElementById('playerPhrase').textContent;
+          case 'wish':
+            return wishes[wIdx];
+          case 'final':
+            return `¡Eres nuestro orgullo, ${name}! Gracias por ser nuestro ejemplo, nuestra fuerza y nuestro mayor orgullo. Que Dios cuide siempre tu camino y te traiga feliz de regreso a casa.`;
+          default:
+            return '';
+        }
+      };
+
+      document.querySelectorAll('[data-read]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          SoundEngine.ensure();
+          const key = btn.dataset.read;
+          VoiceReader.speak(getSceneText(key), btn);
+        });
+      });
+
+      const autoSpeakKey = (key) => {
+        if (!VoiceReader.isAuto()) return;
+        const btn = document.querySelector(`[data-read="${key}"]`);
+        VoiceReader.speak(getSceneText(key), btn);
       };
 
       document.getElementById('btnReplayConfetti').addEventListener('click', () => {
