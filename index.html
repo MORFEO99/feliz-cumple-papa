@@ -817,31 +817,6 @@
     .story-back { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--gold-1); background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.25); cursor: pointer; margin-right: 4px; }
     .story-back:disabled { opacity: 0.3; cursor: default; }
 
-    /* Modal Personalizar (Nombre, Edad, Firma, MP3) */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 130; background: rgba(4,4,7,0.82); backdrop-filter: blur(10px);
-      display: flex; align-items: center; justify-content: center; padding: 18px;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-    }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    .modal-card {
-      width: min(440px, 100%); padding: 26px; border-radius: 20px;
-      background: linear-gradient(165deg, #171923, #0b0c11);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
-      text-align: left;
-    }
-    .modal-card h3 { font-family: var(--font-display); color: var(--gold-1); font-size: 1.2rem; margin-bottom: 16px; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver-2); margin-bottom: 6px; }
-    .field input[type="text"], .field input[type="number"] {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3);
-      color: #fff; font-family: inherit; font-size: 0.94rem; outline: none;
-    }
-    .field input:focus { border-color: var(--gold-1); }
-    .field input[type="file"] { font-size: 0.8rem; color: var(--silver-2); width: 100%; }
-
     /* Lightbox */
     .lightbox {
       position: fixed; inset: 0; z-index: 120; background: rgba(5,5,8,0.94); backdrop-filter: blur(14px);
@@ -1305,12 +1280,11 @@
   <canvas id="particlesCanvas" aria-hidden="true"></canvas>
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
-  <!-- Audio oculto para canción MP3 personalizada (opcional) -->
+  <!-- Audio de fondo exclusivo -->
   <audio id="bgMusicEl" loop preload="auto"></audio>
 
   <!-- Controles discretos superiores derechos -->
   <div class="top-controls">
-    <button class="hud-btn hud-icon-only" id="btnSettings" title="Personalizar nombre, edad, firma y canción MP3" aria-label="Personalizar">⚙️</button>
     <button class="hud-btn hud-icon-only" id="btnFullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
     <button class="hud-btn" id="soundToggle" type="button" aria-label="Activar o desactivar sonido">
       <span class="eq-bars" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>
@@ -1432,7 +1406,7 @@
         <p class="letter-p">Deseo que este nuevo año de vida esté lleno de salud, felicidad, tranquilidad y muchas bendiciones.</p>
         <p class="letter-p">Nunca olvides que, sin importar qué tan lejos te lleven las carreteras, siempre habrá una familia que te espera con cariño.</p>
         <p class="letter-p sign">¡Feliz cumpleaños, <span class="js-dad-name-lower">papá</span>! Te quiero mucho.</p>
-        <p class="letter-p letter-family-sign" id="letterSignature">— Con todo nuestro amor, tu familia</p>
+        <p class="letter-p letter-family-sign" id="letterSignature">— Con todo nuestro amor, tus tres hijos</p>
       </article>
 
       <button class="btn-next pulse-ready" data-go="4">👆 Toca aquí para la siguiente</button>
@@ -1676,26 +1650,7 @@
 
       <div class="media-frame tilt-3d">
         <div class="media-screen" id="mediaScreen">
-          <div id="mediaPlaceholder" style="display:flex; flex-direction:column; align-items:center; gap:12px;">
-            <div class="voice-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-            <p class="media-note">Espacio reservado para un <strong style="color:#fff0b8;">video corto</strong> o <strong style="color:#fff0b8;">mensaje de voz familiar</strong>.<br/>Al reproducirse, la música de fondo baja automáticamente.</p>
-            <label class="btn-ghost" style="cursor:pointer;">
-              📁 Cargar video o audio
-              <input type="file" id="mediaFileInput" accept="video/*,audio/*" style="display:none;" />
-            </label>
-          </div>
-          <video id="familyVideo" controls playsinline preload="metadata"></video>
-          <div id="familyAudioWrap" style="display:none; flex-direction:column; align-items:center; gap:14px; width:100%;">
-            <div class="voice-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-            <p style="font-family:var(--font-serif); font-style:italic; font-size:1.25rem; color:var(--gold-1);">“¡Feliz cumpleaños, <span class="js-dad-name-lower">papá</span>!”</p>
-            <audio id="familyAudio" controls></audio>
-          </div>
-        </div>
-        <div class="media-actions" id="mediaReplaceBar" style="display:none;">
-          <label class="btn-ghost" style="cursor:pointer;">
-            🔄 Cambiar archivo
-            <input type="file" id="mediaFileInput2" accept="video/*,audio/*" style="display:none;" />
-          </label>
+          <video id="familyVideo" src="mensaje.mp4" controls playsinline preload="metadata" style="display:block;"></video>
         </div>
       </div>
 
@@ -1761,33 +1716,6 @@
     <div id="storyDots" style="display:flex; gap:7px; align-items:center;"></div>
   </nav>
 
-  <!-- Modal Personalizar -->
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="Personalizar dedicatoria">
-    <div class="modal-card">
-      <h3>⚙️ Personalizar para papá</h3>
-      <div class="field">
-        <label for="cfgName">Nombre de papá</label>
-        <input type="text" id="cfgName" placeholder="Ej: Carlos, José, Papá..." />
-      </div>
-      <div class="field">
-        <label for="cfgAge">Edad que cumple (opcional)</label>
-        <input type="number" id="cfgAge" min="18" max="120" placeholder="Ej: 52" />
-      </div>
-      <div class="field">
-        <label for="cfgSign">Firma de la carta</label>
-        <input type="text" id="cfgSign" placeholder="Ej: Con amor, tu hijo Juan" />
-      </div>
-      <div class="field">
-        <label for="cfgMp3">Canción especial en MP3 (opcional)</label>
-        <input type="file" id="cfgMp3" accept="audio/*" />
-      </div>
-      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
-        <button class="btn-ghost" id="cfgClose" type="button">Cerrar</button>
-        <button class="btn-next" id="cfgSave" style="margin-top:0; padding:10px 22px;" type="button">Guardar</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Lightbox Polaroid -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
@@ -1802,28 +1730,16 @@
       'use strict';
 
       /* ==================================================================
-         CONFIGURACIÓN FÁCIL (Puedes editar estos valores o usar el botón ⚙️)
+         EDICIÓN ÚNICA Y FIJA — EXCLUSIVO PARA PAPÁ (NO MODIFICABLE)
          ================================================================== */
-      const DEFAULT_CONFIG = {
+      const DEFAULT_CONFIG = Object.freeze({
         nombrePapa: 'Papá',
-        edad: '',                  // Ej: '52' -> muestra "Celebrando tus 52 años"
-        firma: 'Con todo nuestro amor, tu familia',
-        cancionMP3: 'fondo.mp3',   // Audio de fondo integrado
-        videoMensaje: 'mensaje.mp4' // Video mensaje familiar integrado
-      };
-
-      let CONFIG = { ...DEFAULT_CONFIG };
-      try {
-        const saved = JSON.parse(localStorage.getItem('cumple_papa_cfg') || 'null');
-        if (saved) {
-          CONFIG = {
-            ...CONFIG,
-            ...saved,
-            cancionMP3: saved.cancionMP3 || DEFAULT_CONFIG.cancionMP3,
-            videoMensaje: saved.videoMensaje || DEFAULT_CONFIG.videoMensaje
-          };
-        }
-      } catch (_) {}
+        edad: '',
+        firma: 'Con todo nuestro amor, tus tres hijos',
+        cancionMP3: 'fondo.mp3',
+        videoMensaje: 'mensaje.mp4'
+      });
+      const CONFIG = DEFAULT_CONFIG;
 
       const showToast = (msg) => {
         const t = document.getElementById('toast');
@@ -2087,32 +2003,6 @@
         }
       });
 
-      /* MODAL PERSONALIZAR */
-      const settingsModal = document.getElementById('settingsModal');
-      document.getElementById('btnSettings').addEventListener('click', () => {
-        document.getElementById('cfgName').value = CONFIG.nombrePapa;
-        document.getElementById('cfgAge').value = CONFIG.edad;
-        document.getElementById('cfgSign').value = CONFIG.firma;
-        settingsModal.classList.add('open');
-      });
-      document.getElementById('cfgClose').addEventListener('click', () => settingsModal.classList.remove('open'));
-      settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.remove('open'); });
-      document.getElementById('cfgSave').addEventListener('click', () => {
-        CONFIG.nombrePapa = document.getElementById('cfgName').value.trim() || 'Papá';
-        CONFIG.edad = document.getElementById('cfgAge').value.trim();
-        CONFIG.firma = document.getElementById('cfgSign').value.trim() || DEFAULT_CONFIG.firma;
-        try { localStorage.setItem('cumple_papa_cfg', JSON.stringify(CONFIG)); } catch (_) {}
-        applyConfig();
-        const mp3File = document.getElementById('cfgMp3').files[0];
-        if (mp3File) {
-          SoundEngine.loadCustomMP3(URL.createObjectURL(mp3File));
-          showToast('✨ Datos y canción MP3 guardados');
-        } else {
-          showToast('✨ Personalización aplicada');
-        }
-        settingsModal.classList.remove('open');
-      });
-
       /* EFECTO 3D SUTIL SOLO EN PANTALLAS CON MOUSE (Fluidez total en celular) */
       if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
       document.querySelectorAll('.tilt-3d').forEach((card) => {
@@ -2303,50 +2193,11 @@
         setSpeedometer(paused ? 0 : (highwayStage.classList.contains('turbo') ? 110 : 80));
       });
 
-      /* ESCENA 7: REPRODUCTOR VIDEO / MENSAJE DE VOZ FAMILIAR */
+      /* ESCENA 8: REPRODUCTOR DE VIDEO MENSAJE FAMILIAR (FIJO) */
       const familyVideo = document.getElementById('familyVideo');
-      const familyAudio = document.getElementById('familyAudio');
-      const familyAudioWrap = document.getElementById('familyAudioWrap');
-      const mediaPlaceholder = document.getElementById('mediaPlaceholder');
-      const mediaReplaceBar = document.getElementById('mediaReplaceBar');
-
-      const bindDucking = (mediaEl) => {
-        mediaEl.addEventListener('play', () => SoundEngine.setDuck(true));
-        mediaEl.addEventListener('pause', () => SoundEngine.setDuck(false));
-        mediaEl.addEventListener('ended', () => SoundEngine.setDuck(false));
-      };
-      bindDucking(familyVideo);
-      bindDucking(familyAudio);
-
-      const loadFamilyMedia = (url, isVideo = true) => {
-        mediaPlaceholder.style.display = 'none';
-        mediaReplaceBar.style.display = 'flex';
-        if (isVideo) {
-          familyAudio.pause();
-          familyAudioWrap.style.display = 'none';
-          familyVideo.src = url;
-          familyVideo.style.display = 'block';
-        } else {
-          familyVideo.pause();
-          familyVideo.style.display = 'none';
-          familyAudio.src = url;
-          familyAudioWrap.style.display = 'flex';
-        }
-      };
-
-      const handleMediaPick = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        loadFamilyMedia(URL.createObjectURL(file), file.type.startsWith('video/'));
-        showToast('✨ Archivo familiar cargado');
-      };
-      document.getElementById('mediaFileInput').addEventListener('change', handleMediaPick);
-      document.getElementById('mediaFileInput2').addEventListener('change', handleMediaPick);
-
-      if (CONFIG.videoMensaje) {
-        const isVid = !/\.(mp3|wav|ogg|m4a)$/i.test(CONFIG.videoMensaje);
-        loadFamilyMedia(CONFIG.videoMensaje, isVid);
-      }
+      familyVideo.addEventListener('play', () => SoundEngine.setDuck(true));
+      familyVideo.addEventListener('pause', () => SoundEngine.setDuck(false));
+      familyVideo.addEventListener('ended', () => SoundEngine.setDuck(false));
 
       /* ESCENA 8: CARRUSEL DE MENSAJES */
       const wishes = [
@@ -2446,7 +2297,7 @@
       };
 
       const onEnterScene = (idx) => {
-        if (idx !== 8) { familyVideo.pause(); familyAudio.pause(); SoundEngine.setDuck(false); }
+        if (idx !== 8) { familyVideo.pause(); SoundEngine.setDuck(false); }
         if (idx === 3) revealLetter();
         if (idx === 4) revealFamilyScene();
         if (idx === 5) animatePolaroids();
@@ -2494,7 +2345,6 @@
 
       document.addEventListener('keydown', (e) => {
         if (lightbox.classList.contains('open')) { if (e.key === 'Escape') closeLB(); return; }
-        if (settingsModal.classList.contains('open')) { if (e.key === 'Escape') settingsModal.classList.remove('open'); return; }
         if (e.key === 'ArrowRight' && current < scenes.length - 1 && !btnStart.disabled) goToScene(current + 1);
         if (e.key === 'ArrowLeft' && current > 0) goToScene(current - 1);
       });
